@@ -66,7 +66,7 @@ def fetch_data():
     segmant = get_segmant()
 
 
-def prompt(stdscr):
+def main(stdscr):
     prompt = SegmantScreen(stdscr)
     prompt.target_text = segmant
     prompt.draw_static()
@@ -76,5 +76,5 @@ def prompt(stdscr):
 if __name__ == "__main__":
     signal(SIGINT, int_kill)
     fetch_data()
-    curses.wrapper(prompt)
+    curses.wrapper(main)
     afterword()
